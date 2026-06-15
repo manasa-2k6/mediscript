@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "DM Serif Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-medical-navy: #0B132B;
+  --color-medical-teal: #0D9488;
+  --color-medical-teal-light: #CCFBF1;
+  --color-medical-teal-dark: #115E59;
+}
+
+/* Base custom resets */
+html, body {
+  background-color: #030712; /* slate-950 */
+  color: #f3f4f6; /* slate-100 */
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+/* Prescription paper styling */
+.prescription-paper {
+  background-color: #fcfcf9;
+  background-image: 
+    linear-gradient(#e6e8eb 1px, transparent 1px),
+    linear-gradient(90deg, rgba(239, 68, 68, 0.1) 1px, transparent 1px);
+  background-size: 100% 2.2rem, 3.5rem 100%;
+  background-position: 0 0.5rem, 0 0;
+  border-left: 4px solid #ef4444; /* red prescription margin accent */
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15);
+}
+
+/* Animations */
+@keyframes scan {
+  0% {
+    top: 0%;
+  }
+  50% {
+    top: 100%;
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+.animate-scan {
+  animation: scan 3s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(13, 148, 136, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(13, 148, 136, 0);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.08);
+  }
+  40% {
+    transform: scale(0.98);
+  }
+  60% {
+    transform: scale(1.05);
+  }
+  80% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+/* Scanner Grid overlay */
+.scan-grid {
+  background-image: 
+    linear-gradient(rgba(13, 148, 136, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 148, 136, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dynamic gauge animation transitions */
+.gauge-circle {
+  transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hide native camera controls */
+video::-webkit-media-controls {
+  display: none !important;
+}
+
+/* Print optimizations for PDF Generation */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .prescription-paper {
+    background-color: white !important;
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+  }
+}
